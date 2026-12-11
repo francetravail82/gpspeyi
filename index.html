@@ -1,7 +1,12 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPS PÉYI — Choisis ton personnage</title>
+<!doctype html>
+<html lang="fr">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GPS PÉYI — Choisis ton personnage</title>
 <style>
 :root{--blue:#283276;--bright:#406bde;--purple:#69408c;--yellow:#ffcc52;--ink:#172044;--glass:rgba(13,25,55,.74)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:white;background:#102c45;overflow:hidden}
-.scene{position:fixed;inset:0;background-image:linear-gradient(90deg,rgba(8,24,46,.78),rgba(8,24,46,.2) 50%,rgba(8,24,46,.62)),url('img/background1.png');background-size:cover;background-position:center 55%;transform:scale(1.04);animation:slowpan 24s ease-in-out infinite alternate}
+.scene{position:fixed;inset:0;background-image:linear-gradient(90deg,rgba(8,24,46,.78),rgba(8,24,46,.2) 50%,rgba(8,24,46,.62)),url('img/background1.png');
+       background-size:cover;background-position:center 55%;transform:scale(1.04);animation:slowpan 24s ease-in-out infinite alternate}
 @keyframes slowpan{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.12) translateX(-1.5%)}}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,16,36,.82),transparent 50%,rgba(6,19,40,.35));}
 .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:24px 4vw}.brand{font-weight:900;letter-spacing:.11em;font-size:clamp(20px,3vw,30px)}.brand span{color:var(--yellow)}.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d9e5ff}
@@ -15,15 +20,86 @@
 .info{position:relative;z-index:9;margin-top:-3px;display:flex;align-items:center;gap:22px;min-height:84px;width:min(760px,92vw);padding:14px 20px;border:1px solid rgba(255,255,255,.22);border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 14px 50px rgba(0,0,0,.25)}.info-main{flex:1;min-width:0}.info h2{font-size:23px;margin:0 0 3px}.info .tag{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--yellow);font-weight:800}.info p{font-size:12px;color:#d9e3f7;margin:5px 0 0;line-height:1.4}.counter{font-size:12px;color:#c5d5f3;white-space:nowrap}.choose{border:0;border-radius:999px;background:var(--yellow);color:#18244d;font-weight:900;padding:14px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px rgba(255,204,82,.22)}.choose:hover{transform:translateY(-2px);filter:brightness(1.05)}.hint{margin-top:9px;color:#dce7f8;font-size:11px;letter-spacing:.06em}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(4,13,31,.78);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px)}.modal.show{display:flex}.sheet{width:min(480px,95vw);background:#f7f8fc;color:var(--ink);border-radius:26px;padding:26px;box-shadow:0 30px 90px #0008;animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}.sheet-head{display:flex;gap:16px;align-items:center;margin-bottom:20px}.thumb{width:86px;height:112px;border-radius:14px;overflow:hidden;flex:none;background:linear-gradient(145deg,rgba(64,107,222,.12),rgba(105,64,140,.12));border:1px solid rgba(255,255,255,.45)}.thumb img{width:100%;height:100%;object-fit:contain}.sheet h2{margin:0 0 4px;font-size:25px}.sheet .muted{font-size:12px;color:#64708b}label{display:block;font-size:12px;font-weight:800;margin:15px 0 6px}input{width:100%;padding:14px 15px;border:1px solid #cbd3e2;border-radius:12px;font-size:16px;outline:none}input:focus{border-color:var(--bright);box-shadow:0 0 0 3px #406bde22}.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1;padding:14px;border:0;border-radius:12px;font-weight:800;cursor:pointer}.back{background:#e8ebf3;color:#26345b}.start{background:var(--bright);color:white}.footnote{font-size:10px;color:#75809a;margin-top:12px;line-height:1.4}
 @media(max-width:700px){.top{padding:16px 5vw}.content{height:calc(100% - 60px);justify-content:flex-start;padding-top:24px}.stage{height:55vh;margin-top:10px}.person{width:150px}.person.active{width:205px}.person.left1{transform:translateX(-155px) scale(.78)}.person.right1{transform:translateX(155px) scale(.78)}.person.left2,.person.right2{opacity:0}.arrow{width:40px;height:40px;top:44%}.prev{left:0}.next{right:0}.info{gap:10px;padding:12px;flex-wrap:wrap}.info p{display:none}.choose{padding:12px 15px}.counter{display:none}}
-</style></head><body><div class="scene"></div><header class="top"><div class="brand">GPS <span>PÉYI</span></div><div class="kicker">Ma prestation · France Travail Guadeloupe</div></header>
-<main class="content"><h1>Qui part à l'aventure ?</h1><p class="sub">Choisis la personne qui te représentera pendant ton parcours.</p><section class="stage" id="stage"><button class="arrow prev" aria-label="Personnage précédent">‹</button><button class="arrow next" aria-label="Personnage suivant">›</button></section><section class="info"><div class="info-main"><div class="tag" id="tag"></div><h2 id="name"></h2><p id="bio"></p></div><div class="counter" id="counter"></div><button class="choose" id="choose">Choisir ce personnage →</button></section><div class="hint">← → POUR EXPLORER &nbsp; · &nbsp; ENTRÉE POUR CHOISIR</div></main>
-<div class="modal" id="modal"><div class="sheet"><div class="sheet-head"><div class="thumb"><img id="thumb" alt=""></div><div><div class="muted">TON PERSONNAGE</div><h2 id="picked"></h2><div class="muted" id="pickedTag"></div></div></div><label for="playerName">Comment veux-tu qu'on t'appelle dans l'aventure ?</label><input id="playerName" maxlength="24" placeholder="Ton prénom ou ton pseudo" autocomplete="given-name"><label for="playerAlias">Un surnom (facultatif)</label><input id="playerAlias" maxlength="24" placeholder="Ex. : L'explorateur·rice"><div class="actions"><button class="back" id="back">Retour</button><button class="start" id="start">Valider mon personnage</button></div><div class="footnote">Ton personnage garde son apparence. Tu peux simplement choisir le nom affiché dans le jeu.</div></div></div>
+</style>
+  </head>
+  <body>
+    <div class="scene">
+      
+    </div>
+    <header class="top">
+      <div class="brand">GPS <span>PÉYI</span>
+      </div>
+      <div class="kicker">Ma prestation · France Travail Guadeloupe</div>
+    </header>
+<main class="content">
+  <h1>Qui part à l'aventure ?</h1>
+  <p class="sub">Choisis la personne qui te représentera pendant ton parcours.</p>
+  <section class="stage" id="stage">
+    <button class="arrow prev" aria-label="Personnage précédent">‹</button>
+    <button class="arrow next" aria-label="Personnage suivant">›</button>
+  </section>
+  
+  <section class="info">
+    <div class="info-main"><div class="tag" id="tag">
+    </div>
+      <h2 id="name">
+      </h2>
+      <p id="bio"></p>
+    </div>
+    <div class="counter" id="counter">
+    </div>
+    <button class="choose" id="choose">Choisir ce personnage →</button>
+  </section>
+  <div class="hint">← → POUR EXPLORER &nbsp; · &nbsp; ENTRÉE POUR CHOISIR</div>
+</main>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="thumb">
+        <img id="thumb" alt="">
+      </div>
+      <div>
+        <div class="muted">TON PERSONNAGE
+        </div>
+        <h2 id="picked">
+        </h2>
+        <div class="muted" id="pickedTag">
+        </div>
+      </div>
+    </div>
+    <label for="playerName">Comment veux-tu qu'on t'appelle dans l'aventure ?
+    </label>
+    <input id="playerName" maxlength="24" placeholder="Ton prénom ou ton pseudo" autocomplete="given-name">
+    <label for="playerAlias">Un surnom (facultatif)
+    </label>
+    <input id="playerAlias" maxlength="24" placeholder="Ex. : L'explorateur·rice">
+    <div class="actions">
+      <button class="back" id="back">Retour
+      </button>
+      <button class="start" id="start">Valider mon personnage
+      </button>
+    </div>
+    <div class="footnote">Ton personnage garde son apparence. Tu peux simplement choisir le nom affiché dans le jeu.
+    </div>
+  </div>
+</div>
 <script>
-const people=[{"name": "Naïma", "tag": "L'énergie créative", "age": "26 ans", "bio": "Curieuse, spontanée et toujours partante pour découvrir quelque chose de nouveau.", "color": "#f2a52b"}, {"name": "Mathis", "tag": "Le goût du concret", "age": "34 ans", "bio": "Posé et débrouillard, il aime comprendre comment les choses fonctionnent.", "color": "#4e8acb"}, {"name": "Évelyne", "tag": "L'expérience en mouvement", "age": "62 ans", "bio": "Chaleureuse et déterminée, elle sait que les projets n'ont pas d'âge.", "color": "#d46c45"}, {"name": "Kévin", "tag": "L'esprit d'équipe", "age": "29 ans", "bio": "Indépendant et attentif, il aime avancer avec les autres.", "color": "#69408c"}, {"name": "Mélissa", "tag": "La force tranquille", "age": "38 ans", "bio": "Persévérante et pragmatique, elle avance à son rythme et selon ses envies.", "color": "#2f987c"}, {"name": "André", "tag": "Un nouveau chapitre", "age": "57 ans", "bio": "Souriant et curieux, il a envie de donner une nouvelle direction à son parcours.", "color": "#406bde"} , {"name": "Lina", "tag": "Avancer à sa façon", "age": "32 ans", "bio": "Déterminée et solaire, elle se déplace en fauteuil roulant et trace sa voie avec confiance.", "color": "#38b7b0"}];const portraits=["img/naima.png", "img/mathis.png", "img/evelyne.png", "img/kevin.png", "img/melissa.png", "img/andre.png", "img/lina.png"];let current=0;const stage=document.getElementById('stage');const cards=[];
+const people=[{"name": "Naïma", "tag": "L'énergie créative", "age": "26 ans", "bio": "Curieuse, spontanée et toujours partante pour découvrir quelque chose de nouveau.", "color": "#f2a52b"},
+              {"name": "Mathis", "tag": "Le goût du concret", "age": "34 ans", "bio": "Posé et débrouillard, il aime comprendre comment les choses fonctionnent.", "color": "#4e8acb"},
+              {"name": "Évelyne", "tag": "L'expérience en mouvement", "age": "62 ans", "bio": "Chaleureuse et déterminée, elle sait que les projets n'ont pas d'âge.", "color": "#d46c45"},
+              {"name": "Kévin", "tag": "L'esprit d'équipe", "age": "29 ans", "bio": "Indépendant et attentif, il aime avancer avec les autres.", "color": "#69408c"},
+              {"name": "Mélissa", "tag": "La force tranquille", "age": "38 ans", "bio": "Persévérante et pragmatique, elle avance à son rythme et selon ses envies.", "color": "#2f987c"},
+              {"name": "André", "tag": "Un nouveau chapitre", "age": "57 ans", "bio": "Souriant et curieux, il a envie de donner une nouvelle direction à son parcours.", "color": "#406bde"} ,
+              {"name": "Lina", "tag": "Avancer à sa façon", "age": "32 ans", "bio": "Déterminée et solaire, elle se déplace en fauteuil roulant et trace sa voie avec confiance.", "color": "#38b7b0"}];
+  const portraits=["img/naima.png", "img/mathis.png", "img/evelyne.png", "img/kevin.png", "img/melissa.png", "img/andre.png", "img/lina.png"];
+  
+  let current=0;const stage=document.getElementById('stage');const cards=[];
 people.forEach((p,i)=>{const el=document.createElement('article');el.className='person';el.innerHTML=`<img src="${portraits[i]}" alt="${p.name}, personnage de GPS PÉYI"><div class="mini">${p.name}<small>${p.age}</small></div>`;el.addEventListener('click',()=>{current=i;render()});stage.appendChild(el);cards.push(el)});
 function render(){cards.forEach((c,i)=>{let d=(i-current+people.length)%people.length;if(d>people.length/2)d-=people.length;c.className='person '+(d===0?'active':Math.abs(d)===1?(d<0?'left1':'right1'):Math.abs(d)===2?(d<0?'left2':'right2'):'hidden');c.style.setProperty('--accent',people[i].color)});const p=people[current];document.getElementById('tag').textContent=p.tag;document.getElementById('name').textContent=p.name;document.getElementById('bio').textContent=p.bio;document.getElementById('counter').textContent=`${current+1} / ${people.length}`;}
 function move(n){current=(current+n+people.length)%people.length;render()}document.querySelector('.prev').onclick=()=>move(-1);document.querySelector('.next').onclick=()=>move(1);document.getElementById('choose').onclick=openModal;
 function openModal(){const p=people[current];document.getElementById('thumb').src=portraits[current];document.getElementById('picked').textContent=p.name;document.getElementById('pickedTag').textContent=p.tag;document.getElementById('modal').classList.add('show');document.getElementById('playerName').focus()}
 document.getElementById('back').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('start').onclick=()=>{const p=people[current];const player=document.getElementById('playerName').value.trim();if(!player){document.getElementById('playerName').focus();document.getElementById('playerName').placeholder='Entre ton prénom pour continuer';return}const alias=document.getElementById('playerAlias').value.trim();document.querySelector('.sheet').innerHTML=`<div style="text-align:center;padding:18px 4px"><div style="font-size:12px;letter-spacing:.16em;color:#406bde;font-weight:900">PERSONNAGE VALIDÉ</div><h2 style="font-size:30px;margin:12px 0">Bienvenue, ${player} !</h2><p style="color:#64708b">Tu pars à l'aventure avec ${p.name}${alias?' · '+alias:''}.</p><p style="font-size:13px;color:#64708b;margin-top:24px">Prochaine étape : découvrir la Guadeloupe et choisir ta première mission.</p><button class="start" style="width:100%;margin-top:18px" onclick="location.reload()">Revenir à la galerie</button></div>`};
 document.addEventListener('keydown',e=>{if(document.getElementById('modal').classList.contains('show')){if(e.key==='Escape')document.getElementById('back').click();return}if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='Enter')openModal()});let sx=0;stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)move(dx<0?1:-1)},{passive:true});render();
-</script></body></html>
+</script>
+  </body>
+</html>
